@@ -15,7 +15,7 @@ export function Logo() {
         <ellipse cx="20" cy="20" rx="19" ry="6.5" fill="none" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.3" transform="rotate(-22 20 20)" />
         <circle cx="35.5" cy="14" r="2.2" fill="#109ea3" stroke="#fff" strokeWidth="1" />
       </svg>
-      <span className="hidden flex-col leading-none min-[420px]:flex">
+      <span className="hidden flex-col leading-none min-[520px]:flex">
         <span className="font-display text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
           Air<span className="text-lagoon-600 dark:text-lagoon-300">Aura</span>
         </span>
