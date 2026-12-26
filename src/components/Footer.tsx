@@ -1,4 +1,5 @@
 import { LuHeart } from "react-icons/lu";
+import { cn } from "@/utils/cn";
 
 const link =
   "font-medium text-slate-800 underline decoration-lagoon-500/40 underline-offset-4 transition-colors hover:text-lagoon-700 dark:text-slate-200 dark:hover:text-lagoon-300";
@@ -10,7 +11,10 @@ export function Footer() {
         <p className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
           Crafted with
           <LuHeart className="h-4 w-4 animate-heartbeat fill-rose-500 text-rose-500" aria-label="love" role="img" />
-          by <span className="font-display font-semibold text-slate-900 dark:text-white">Sidath</span>
+          by{" "}
+          <a className={cn(link, "font-display font-semibold")} href="https://sidath.pages.dev/" target="_blank" rel="noopener">
+            Sidath
+          </a>
         </p>
         <p className="text-center sm:text-right">
           Air quality data by{" "}
