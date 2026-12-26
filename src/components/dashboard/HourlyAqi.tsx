@@ -94,18 +94,21 @@ function TrendChart({ hours, best }: { hours: HourlyPoint[]; best: HourlyPoint |
       {/* Best hour marker with floating label */}
       {bestIdx >= 0 && best && (
         <span
-          className="absolute -translate-x-1/2 -translate-y-1/2 animate-pop"
-          style={{ left: `${(pts[bestIdx][0] / W) * 100}%`, top: `${(pts[bestIdx][1] / H) * 100}%`, animationDelay: "1.6s" }}
+          className="absolute -translate-x-1/2 -translate-y-1/2"
+          style={{ left: `${(pts[bestIdx][0] / W) * 100}%`, top: `${(pts[bestIdx][1] / H) * 100}%` }}
         >
-          <span className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 animate-pulse-ring rounded-full bg-lagoon-500/50" />
-          <span className="relative block h-4 w-4 rounded-full border-[3px] border-white bg-lagoon-500 shadow-md dark:border-ink-900" />
-          <span
-            className={cn(
-              "absolute bottom-[calc(100%+0.5rem)] whitespace-nowrap rounded-full bg-ink-900 px-3 py-1 text-xs font-semibold text-white shadow-float dark:bg-white dark:text-ink-950",
-              bestIdx > hours.length * 0.8 ? "right-0" : bestIdx < hours.length * 0.15 ? "left-0" : "left-1/2 -translate-x-1/2",
-            )}
-          >
-            Best · {formatHour(best.time)} · {best.aqi}
+          {/* Animated separately: the pop keyframes set transform, which would undo the centring above. */}
+          <span className="relative block animate-pop" style={{ animationDelay: "1.6s" }}>
+            <span className="absolute inset-0 animate-pulse-ring rounded-full bg-lagoon-500/50" />
+            <span className="relative block h-4 w-4 rounded-full border-[3px] border-white bg-lagoon-500 shadow-md dark:border-ink-900" />
+            <span
+              className={cn(
+                "absolute bottom-[calc(100%+0.5rem)] whitespace-nowrap rounded-full bg-ink-900 px-3 py-1 text-xs font-semibold text-white shadow-float dark:bg-white dark:text-ink-950",
+                bestIdx > hours.length * 0.8 ? "right-0" : bestIdx < hours.length * 0.15 ? "left-0" : "left-1/2 -translate-x-1/2",
+              )}
+            >
+              Best · {formatHour(best.time)} · {best.aqi}
+            </span>
           </span>
         </span>
       )}
