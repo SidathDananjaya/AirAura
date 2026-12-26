@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply min-h-dvh bg-mist-100 font-sans text-slate-900 antialiased dark:bg-ink-950 dark:text-slate-100;
+  }
+
+  ::selection {
+    background: rgb(16 158 163 / 0.25);
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-lagoon-500 ring-offset-2 ring-offset-mist-100 dark:ring-lagoon-400 dark:ring-offset-ink-950;
+  }
+}
+
+@layer components {
+  /* Frosted white glass card (light) / smoked glass (dark). */
+  .glass {
+    @apply relative rounded-4xl border border-white/80 bg-white/[0.82] shadow-card backdrop-blur-xl
+      transition-shadow duration-300
+      dark:border-white/[0.08] dark:bg-ink-900/[0.72] dark:shadow-card-dark;
+  }
+
+  .glass-soft {
+    @apply rounded-2xl border border-slate-900/[0.05] bg-mist-50/80 dark:border-white/[0.06] dark:bg-white/[0.035];
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400;
+  }
+
+  .tabular {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .icon-btn {
+    @apply grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full border border-slate-900/[0.06] bg-white/80 text-slate-700 shadow-sm
+      transition-colors duration-200 hover:bg-white hover:text-slate-900
+      dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:bg-white/[0.12] dark:hover:text-white;
+  }
+
+  .btn-ink {
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-ink-900 px-6 text-sm font-semibold text-white shadow-float
+      transition-colors duration-200 hover:bg-ink-800 disabled:cursor-wait disabled:opacity-70
+      dark:bg-white dark:text-ink-950 dark:hover:bg-mist-100;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-xl bg-slate-900/[0.06] dark:bg-white/[0.06];
+  }
+
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/70 to-transparent dark:via-white/[0.07];
+  }
+
+  .scroll-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Height of the band that shows the globe above the cards on phones and tablets.
+     Keep in sync with the mobile layout in components/globe/createGlobe.ts. */
+  .globe-band {
+    height: calc(min(86vw, 46vh) + 2.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
