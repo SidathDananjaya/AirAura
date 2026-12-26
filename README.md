@@ -3,6 +3,25 @@
 **Know your air. Breathe easy.** A fast, premium web app that tells you in seconds whether the air
 outside is safe to breathe today, and what to do about it.
 
+**Live site: [airaura.netlify.app](https://airaura.netlify.app/)**
+
+[![AirAura dashboard in the light theme, showing London's air quality around a 3D globe](docs/screenshots/desktop-light.png)](https://airaura.netlify.app/)
+
+<details>
+<summary>More screenshots: dark theme and mobile</summary>
+
+**Dark theme**
+
+![AirAura dashboard in the dark theme, with city lights on the night side of the globe](docs/screenshots/desktop-dark.png)
+
+**Mobile**
+
+<img src="docs/screenshots/mobile.png" alt="AirAura on a phone, with the globe above the air quality card" width="320">
+
+</details>
+
+## Features
+
 - A live 3D globe (three.js, NASA Blue Marble textures) that idles in the background, flies to the
   city you search, draws a flight arc from your last city and drops a pin in the AQI colour
 - Live US AQI (with EU AQI) and plain-language advice, with an ambient halo whose colour follows the AQI level
@@ -144,7 +163,8 @@ src/
 
 ## Deploy (Netlify)
 
-Connect the GitHub repo in Netlify; `netlify.toml` sets the build command and Node version.
+The live site is [airaura.netlify.app](https://airaura.netlify.app/). To deploy your own copy, connect the
+GitHub repo in Netlify; `netlify.toml` sets the build command and Node version.
 No environment variables are needed. If you ever add a key, put it in `.env.local` (git-ignored)
 and in Netlify → Environment variables, then redeploy.
 
