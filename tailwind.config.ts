@@ -90,8 +90,9 @@ const config: Config = {
           "50%": { opacity: "1" },
         },
         draw: {
-          "0%": { strokeDashoffset: "1" },
-          "100%": { strokeDashoffset: "0" },
+          // Negative insets leave room for the stroke's width and round caps.
+          "0%": { clipPath: "inset(-1rem 100% -1rem -1rem)" },
+          "100%": { clipPath: "inset(-1rem)" },
         },
         drift: {
           "0%, 100%": { transform: "translate3d(-4%, 0, 0)" },

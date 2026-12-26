@@ -57,11 +57,6 @@ function TrendChart({ hours, best }: { hours: HourlyPoint[]; best: HourlyPoint |
     <div className="relative h-44 sm:h-52" aria-hidden>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
         <defs>
-          <linearGradient id={`${gid}-line`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={H}>
-            {stops.map((s, i) => (
-              <stop key={i} offset={`${s.offset}%`} stopColor={s.color} />
-            ))}
-          </linearGradient>
           <linearGradient id={`${gid}-area`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={now.color} stopOpacity="0.28" />
             <stop offset="100%" stopColor={now.color} stopOpacity="0" />
@@ -71,18 +66,24 @@ function TrendChart({ hours, best }: { hours: HourlyPoint[]; best: HourlyPoint |
           <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} className="stroke-slate-900/[0.06] dark:stroke-white/[0.07]" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
         ))}
         <path d={area} fill={`url(#${gid}-area)`} className="animate-rise" style={{ animationDelay: "700ms" }} />
-        <path
-          d={line}
-          fill="none"
-          stroke={`url(#${gid}-line)`}
-          strokeWidth="3"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-          pathLength={1}
-          strokeDasharray="1"
-          className="animate-draw"
-          style={{ animationDelay: "300ms" }}
-        />
+      </svg>
+
+      {/* The line has its own layer so it can be wiped in with clip-path. Animating a dash instead
+          cuts the line short on wide screens: non-scaling-stroke measures dashes in screen pixels. */}
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full animate-draw overflow-visible"
+        style={{ animationDelay: "300ms" }}
+      >
+        <defs>
+          <linearGradient id={`${gid}-line`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={H}>
+            {stops.map((s, i) => (
+              <stop key={i} offset={`${s.offset}%`} stopColor={s.color} />
+            ))}
+          </linearGradient>
+        </defs>
+        <path d={line} fill="none" stroke={`url(#${gid}-line)`} strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       </svg>
 
       {/* Now marker */}
